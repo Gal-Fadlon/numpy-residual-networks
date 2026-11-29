@@ -1,23 +1,29 @@
-# Residual networks in NumPy
+# Training and checking residual networks in NumPy
 
-A classifier built from matrix operations makes every gradient inspectable. Dense and residual blocks cache their activations for a handwritten backward pass. A separate finite-difference experiment compares the analytical gradients of a small dense network with perturbations of each weight and bias.
+Build a multiclass classifier from matrix operations, including the backward pass. The task has two separate tests of success. A derivative should predict how the loss changes under a small weight perturbation. A model using those derivatives should learn a useful decision boundary on held-out points. The datasets range from two-dimensional Swiss Roll and Peaks to a five-dimensional Gaussian mixture.
 
-![Full-data Gaussian mixture training experiment](assets/gaussian-mixture-training.png)
+![A residual block unfolded into its learned and identity paths, with the full GMM classifier and the backward sum](assets/architecture.svg)
+
+## Where the gradients come from
+
+Each input column is a sample. In a residual block the first affine map expands it to 30 features, ReLU gates those features and the second matrix projects them back to the input dimension. Adding the original column gives **y = x + W₂ ReLU(W₁x + b)**. In backpropagation the incoming derivative travels straight through the addition as well as through the learned path. Their sum is the derivative passed to the preceding layer.
+
+The GMM runner interleaves three such blocks with dense transformations from 5 features to 6 and back to 5, then computes five class probabilities with softmax. Minibatch momentum updates use learning rate 0.1, momentum 0.9 and batches of 30. The layer implementations retain the inputs they need for their vector–Jacobian products. [Layer implementation](src/nn.py) · [Training configuration](src/train.py)
+
+## Checking the derivatives
+
+The original numerical investigation tested softmax, individual layer Jacobians and the assembled network before comparing training curves. The standalone [gradient check](src/check_gradients.py) exercises a specific 2 → 4 → 3 dense ReLU network on five synthetic samples. It perturbs each weight and bias by ±10⁻⁵, then compares the central-difference gradient with the analytical one. The relative norm difference in a repeat run was **1.84 × 10⁻⁹**. This is a check of the dense example. Residual classifier performance is measured separately below.
 
 ## How much data reaches the optimizer?
 
-On the five-class Gaussian mixture benchmark, using the first 200 training columns changed the result dramatically. The model architecture, held-out split and epoch budget stayed fixed. Training uses batches of 30 and discards the incomplete batch. The smaller run therefore also performs fewer parameter updates per epoch.
-
-| Training input | Original held-out accuracy | Packaged runner, seed 42 |
+| GMM training columns | Original held-out accuracy | Packaged model, seed 42 |
 | --- | ---: | ---: |
 | Full split | 97.14% | 97.28% |
-| First 200 columns | 19.94% | 19.94% |
+| First 200 | 19.94% | 19.94% |
 
-The rerun uses per-unit bias gradients and consistent bias dimensions in the softmax head. The original training trace is shown above. The numerical gradient check is an independent check of a dense network, with a central difference step of 0.00001.
+Both packaged runs use 500 epochs and the same validation arrays. The limited setting takes the **first** 200 columns and drops the incomplete last batch, leaving six updates per epoch. The comparison therefore changes both the available examples and the total number of optimizer steps. Its 19.94% result is close to the 20% uniform-guess reference for five classes.
 
-## Architecture
-
-Three residual blocks connect through two dense ReLU layers and a softmax classifier. Each block adds its input to a learned two-matrix transformation. Features are columns in the included MATLAB arrays. NumPy handles training and SciPy reads the data.
+![Historical training and held-out accuracy for the full Gaussian mixture experiment](assets/gaussian-mixture-training.png)
 
 ## Getting started
 

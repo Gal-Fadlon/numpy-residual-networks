@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="333" viewBox="0 0 860 333" role="img" aria-labelledby="title desc"><title id="title">Inside a residual block</title><desc id="desc">The input follows a learned transform and an identity route. Their outputs and backward contributions add.</desc>
+<rect x="0" y="0" width="860" height="333" rx="0" fill="#fafaf6" stroke="none"/>
+<path d="M26,68 L834,68" fill="none" stroke="#c6d4d2" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="26" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="650" fill="#172d35" text-anchor="start">Inside a residual block</text>
+<text x="29" y="102" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#08685f" text-anchor="start">FORWARD PASS</text>
+<text x="38" y="175" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#172d35" text-anchor="start">x</text>
+<polyline points="57.00,167.00 122.00,167.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="122.00,167.00 114.00,163.00 114.00,171.00" fill="#08685f"/>
+<rect x="124" y="140" width="160" height="55" rx="7" fill="#dceee6" stroke="none"/>
+<text x="204.0" y="166.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#08685f" text-anchor="middle">W₁x + b</text>
+<text x="204.0" y="186.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#46616a" text-anchor="middle">30 units</text>
+<polyline points="284.00,167.00 333.00,167.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="333.00,167.00 325.00,163.00 325.00,171.00" fill="#08685f"/>
+<rect x="335" y="140" width="111" height="55" rx="7" fill="#dceee6" stroke="none"/>
+<text x="390.5" y="172.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#08685f" text-anchor="middle">ReLU</text>
+<polyline points="446.00,167.00 502.00,167.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="502.00,167.00 494.00,163.00 494.00,171.00" fill="#08685f"/>
+<rect x="504" y="140" width="120" height="55" rx="7" fill="#dceee6" stroke="none"/>
+<text x="564.0" y="166.5" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#08685f" text-anchor="middle">W₂</text>
+<text x="564.0" y="186.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#46616a" text-anchor="middle">back to dim x</text>
+<polyline points="624.00,167.00 690.00,167.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="690.00,167.00 682.00,163.00 682.00,171.00" fill="#08685f"/>
+<circle cx="709" cy="167" r="16" fill="#fae7d9" stroke="#a84025" stroke-width="1"/>
+<text x="709" y="174" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#a84025" text-anchor="middle">+</text>
+<polyline points="726.00,167.00 789.00,167.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="789.00,167.00 781.00,163.00 781.00,171.00" fill="#08685f"/>
+<text x="800" y="174" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#172d35" text-anchor="start">y</text>
+<polyline points="90.00,166.00 90.00,117.00 709.00,117.00 709.00,149.00" fill="none" stroke="#28558a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="709.00,149.00 713.00,141.00 705.00,141.00" fill="#28558a"/>
+<text x="343" y="109" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#28558a" text-anchor="start">identity path</text>
+<path d="M28,224 L831,224" fill="none" stroke="#c6d4d2" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="28" y="252" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#08685f" text-anchor="start">BACKWARD PASS</text>
+<text x="29" y="284" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#172d35" text-anchor="start">Input gradient = incoming gradient + gradient through W₂, ReLU and W₁</text>
+<text x="29" y="311" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#46616a" text-anchor="start">The identity route preserves a direct contribution at every residual block.</text>
+</svg>
